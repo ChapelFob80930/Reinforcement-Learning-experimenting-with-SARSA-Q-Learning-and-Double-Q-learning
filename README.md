@@ -123,7 +123,7 @@ Run the notebooks from the repo root so the `q_tables/` paths resolve. Loading a
 
 ```python
 import numpy as np
-q = np.load("q_tables/a3_part3_q_learning_qtables_sarbojit.npz")["q_table"]
+q = np.load("q_tables/taxi_q_learning_qtable.npz")["q_table"]
 action = int(np.argmax(q[state]))
 ```
 

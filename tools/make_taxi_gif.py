@@ -10,11 +10,11 @@ import numpy as np, gymnasium as gym, imageio
 algo, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 max_steps = int(sys.argv[4]) if len(sys.argv) > 4 else None
 if algo == "double_q":
-    d = np.load("q_tables/a3_part3_double_q_learning_qtables_sarbojit.npz")
+    d = np.load("q_tables/taxi_double_q_qtables.npz")
     q = d["q_table_1"] + d["q_table_2"]
 else:
     name = "sarsa" if algo == "sarsa" else "q_learning"
-    q = np.load(f"q_tables/a3_part3_{name}_qtables_sarbojit.npz")["q_table"]
+    q = np.load(f"q_tables/taxi_{name}_qtable.npz")["q_table"]
 
 env = gym.make("Taxi-v4", is_rainy=False, render_mode="rgb_array")
 obs, _ = env.reset(seed=seed)
