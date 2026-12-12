@@ -97,7 +97,6 @@ The greedy routes themselves differ between algorithms even though they score th
 ## Limitations and what I'd change next
 
 - Double Q-learning may be undertrained on Taxi. All three algorithms used identical settings and episode budgets, but each of its two tables is updated about half as often. More episodes or a higher learning rate for Double Q-learning would test this, ideally over several seeds.
-- When an episode is cut off by the step limit (150 steps in GridWorld, 200 in Taxi), the update treats it like a real ending and ignores the value of the next state. Only reaching the goal should do that.
 - Next step: replace the tables with a neural network (Deep Q-learning) for environments too big for a table.
 
 ## Repo layout
