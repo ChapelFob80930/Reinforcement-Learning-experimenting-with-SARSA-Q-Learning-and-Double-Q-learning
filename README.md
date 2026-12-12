@@ -56,6 +56,14 @@ A single Q-learning episode (seed 42, 13 steps, reward 8):
 
 ![Q-learning, one episode](assets/gifs/taxi_q_learning_seed42.gif)
 
+SARSA on the same seed 42 start (13 steps, reward 8):
+
+![SARSA, one episode](assets/gifs/taxi_sarsa_seed42.gif)
+
+Double Q-learning over the same 10 start states. The 5 episodes that fail (seeds 44, 48, 49, 50, 51) run 200 steps in the evaluation, so here each is cut after its first 20 steps:
+
+![Double Q-learning greedy policy on Taxi-v4](assets/gifs/taxi_double_q_10_greedy_episodes.gif)
+
 Double Q-learning on the same seed 42 start (13 steps, reward 8):
 
 ![Double Q-learning succeeding on Taxi-v4](assets/gifs/taxi_double_q_seed42_success.gif)
@@ -107,10 +115,10 @@ The greedy routes themselves differ between algorithms even though they score th
 03_taxi_benchmark.ipynb                      the same algorithms on Taxi-v4
 q_tables/                                    trained Q-tables (.npz) for both environments
 assets/gifs/, assets/plots/                  the gifs and plots used above
-tools/make_taxi_gif.py                       renders one greedy Taxi episode from a saved table
+tools/make_taxi_gif.py                       renders greedy Taxi episodes (one seed or a range) from a saved table
 ```
 
-The notebooks keep the outputs from the original runs. Replaying the greedy policies from the saved Q-tables reproduces the Taxi numbers in the table above. The SARSA and Q-learning Taxi gifs and the GridWorld gifs are the recordings from those runs, shrunk where needed. The Double Q-learning Taxi gifs were rendered from the saved table with `tools/make_taxi_gif.py`.
+The notebooks keep the outputs from the original runs. Replaying the greedy policies from the saved Q-tables reproduces the Taxi numbers in the table above. The SARSA and Q-learning Taxi gifs and the GridWorld gifs are the recordings from those runs, shrunk where needed. The Double Q-learning Taxi gifs and the SARSA seed 42 gif were rendered from the saved table with `tools/make_taxi_gif.py`.
 
 ## Running it
 
@@ -127,4 +135,4 @@ q = np.load("q_tables/taxi_q_learning_qtable.npz")["q_table"]
 action = int(np.argmax(q[state]))
 ```
 
-To re-render a Taxi episode: `python tools/make_taxi_gif.py double_q 42 out.gif`.
+To re-render Taxi episodes: `python tools/make_taxi_gif.py double_q 42 out.gif` for one seed, or `python tools/make_taxi_gif.py double_q 42-51 out.gif 20` for seeds 42 to 51 with each episode cut at 20 steps.
