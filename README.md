@@ -18,7 +18,7 @@ Greedy policy after training (no exploration, no learning).
 
 Mean reward over all 30,000 Taxi training episodes: SARSA -49.0, Q-learning -50.2, Double Q-learning -76.9.
 
-The three algorithms tie on the small GridWorld. Taxi is where they separate: Double Q-learning learned more slowly and, in the same 30,000-episode budget, solved half of the evaluation starts. Raw rewards aren't comparable across the two environments (the goal pays +100 in GridWorld and +20 in Taxi), so compare success rate and steps.
+The three algorithms tie on the small GridWorld. Taxi is where they separate: Double Q-learning learned more slowly and, with the same settings and 30,000-episode budget as the other two, solved half of the evaluation starts. It may simply be undertrained: each of its two tables gets about half the updates. Raw rewards aren't comparable across the two environments (the goal pays +100 in GridWorld and +20 in Taxi), so compare success rate and steps.
 
 ## The environments
 
@@ -96,10 +96,8 @@ The greedy routes themselves differ between algorithms even though they score th
 
 ## Limitations and what I'd change next
 
-- One training seed per algorithm, so the Taxi result for Double Q-learning could be partly luck. Several seeds with confidence intervals would settle it.
-- The GridWorld is deterministic with a fixed start, so it can't tell the algorithms apart. A stochastic or randomized-start version would.
-- The training loops treat hitting the step limit as a terminal state when computing the update target. Proper handling would bootstrap from the next state on a time-limit cutoff.
-- The GridWorld in notebook 02 returns four values from `step()` instead of Gymnasium's five, so it isn't a drop-in Gymnasium environment.
+- Double Q-learning may be undertrained on Taxi. All three algorithms used identical settings and episode budgets, but each of its two tables is updated about half as often. More episodes or a higher learning rate for Double Q-learning would test this, ideally over several seeds.
+- When an episode is cut off by the step limit (150 steps in GridWorld, 200 in Taxi), the update treats it like a real ending and ignores the value of the next state. Only reaching the goal should do that.
 - Next step: replace the tables with a neural network (Deep Q-learning) for environments too big for a table.
 
 ## Repo layout
